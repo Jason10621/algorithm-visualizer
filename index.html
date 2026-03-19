@@ -3,15 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>알고리즘 시각화 도구</title>
+    <title>고급 알고리즘 시각화 도구</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Algorithm Visualizer</h1>
+        <h1>⚙️ Algorithm Visualizer Pro</h1>
         <div class="controls">
-            <button onclick="generateArray()">새 배열 생성</button>
-            <button onclick="bubbleSort()">버블 정렬 시작</button>
+            <div class="control-group">
+                <label for="algo-select">알고리즘 선택:</label>
+                <select id="algo-select">
+                    <option value="bubble">버블 정렬 (Bubble Sort)</option>
+                    <option value="selection">선택 정렬 (Selection Sort)</option>
+                    <option value="insertion">삽입 정렬 (Insertion Sort)</option>
+                    <option value="quick">퀵 정렬 (Quick Sort)</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="size-slider">배열 크기:</label>
+                <input type="range" id="size-slider" min="10" max="100" value="50">
+            </div>
+
+            <div class="control-group">
+                <label for="speed-slider">애니메이션 속도:</label>
+                <input type="range" id="speed-slider" min="1" max="100" value="50">
+            </div>
+
+            <button id="generate-btn" onclick="init()">새 데이터 생성</button>
+            <button id="sort-btn" onclick="startSorting()" class="primary-btn">▶ 시각화 시작</button>
         </div>
     </header>
     
